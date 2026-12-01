@@ -2,7 +2,7 @@
 
 ## Erdős 616
 
-Can a 21-uniform hypergraph require five vertices to meet all its edges when every subfamily spanning at most 60 vertices has a common vertex? A finite witness cannot have exactly 17 shared vertices. The proof uses expansion of a 126-vertex graph to force common vertices across families of edges. A second argument excludes transitive actions on shared vertices at every remaining core size. These are independently reviewed written proofs. [17-vertex exclusion](erdos616/SeventeenVertices.md) · [Symmetry obstruction](erdos616/SharedCore.md)
+Can a 21-uniform hypergraph require five vertices to meet all its edges when every subfamily spanning at most 60 vertices has a common vertex? A finite witness needs at least 18 vertices that belong to multiple edges. More generally, for every integer $d\ge4$, a $(5d+1)$-uniform witness with the $15d$-vertex local condition and transversal number at least $d+1$ needs at least $4d+2$ shared vertices. These independently reviewed written proofs use expansion in a graph of disjoint subsets. [General bound](erdos616/SharedVertexBound.md) · [17-vertex argument](erdos616/SeventeenVertices.md) · [Symmetry obstruction](erdos616/SharedCore.md)
 
 ## Erdős 700
 
