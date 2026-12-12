@@ -1,5 +1,9 @@
 # Left to Solve research
 
+## Tree symmetry · OEIS A080070
+
+An iteration alternates two kinds of tree reflection and adds one vertex per step. Whenever the last root is childless, can we predict when this happens again? Each extra branch along a specific path shortens the deadline by at least two steps. The return cannot fall exactly one step short of the longest possible wait. The original symmetry question remains open. [Return bound](a080070/ReturnCost.md) · [Lean proof](a080070/ReturnCost.lean)
+
 ## Cumulative counting · OEIS A055180
 
 Each update appends every distinct number paired with its current count. If many small numbers are still missing after twice as many updates, this limits how quickly the set of numbers could have grown. The proof gives a finite-time estimate and an explicit asymptotic constant. Whether every positive integer appears remains open. [Growth bound and finite checks](a055180/DelayedCoverage.md)
