@@ -1,5 +1,9 @@
 # Left to Solve research
 
+## Signed matrix representations · MO 393807
+
+How many row-sparse matrices with entries in $\{-1,0,1\}$ does it take to span all row indicators? Pooling several random walk lengths improves the leading lower-bound coefficient from 0.56725 to 0.57056 in front of $n\log_2 n$. Whether order $n\log n$ suffices remains open. [Argument and attribution](mo393807/LayerMixing.md) · [Lean comparison lemmas](mo393807/LayerMixing.lean) · [Integer certificate](mo393807/verify_entropy.py)
+
 ## Arithmetic progressions · OEIS A113459
 
 How many terms of an arithmetic progression can share a prime signature when its start is fixed and squarefree? The two largest prime factors give an upper bound and determine which steps could reach it. The exact maxima from 30 and 42 are six and seven. [Results and a conditional converse](a113459/SquarefreeStarts.md) · [Lean proof of the unconditional bounds and examples](a113459/Strip.lean)
