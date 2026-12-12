@@ -1,5 +1,9 @@
 # Left to Solve research
 
+## Toroidal grids · OEIS A094087
+
+How many stations cover a wraparound grid if a station reaches its own cell and the four nearest neighbors? For side lengths $m,n$ at least 11 and both congruent to 1 modulo 5, every cover needs at least $(2mn+m+n)/10$ stations. For a square of side $5r+1$ this gives $5r^2+3r+1$ after rounding, leaving a gap of $r-2$ to the conjecture. [Proof and finite certificate](a094087/TwoDirections.md) · [Python replay](a094087/line_certificate.py)
+
 ## Erdős 616
 
 Can a 21-uniform hypergraph require five vertices to meet all its edges when every subfamily spanning at most 60 vertices has a common vertex? A finite witness needs at least 20 vertices that belong to multiple edges. More generally, for every integer $d\ge4$, a $(5d+1)$-uniform witness with the $15d$-vertex local condition and transversal number at least $d+1$ needs at least $4d+2$ shared vertices. At uniformity 21, the proof uses forced vertices to reduce the last case to a finite search on the 126 four-subsets of nine points. A short Python replay verifies the exclusion. At exactly $4d+3$ shared vertices, each minimum core also forces a shared vertex outside itself in every edge meeting it in $d+1$ points. [20-vertex bound and replay](erdos616/NineteenVertices.md) · [19-vertex bound](erdos616/EighteenVertices.md) · [General bound](erdos616/SharedVertexBound.md) · [Forced vertices and perfect matching cuts](erdos616/MatchingCut.md) · [17-vertex argument](erdos616/SeventeenVertices.md) · [Symmetry obstruction](erdos616/SharedCore.md)
