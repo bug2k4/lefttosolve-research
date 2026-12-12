@@ -1,5 +1,9 @@
 # Left to Solve research
 
+## Arithmetic progressions · OEIS A113459
+
+How many terms of an arithmetic progression can share a prime signature when its start is fixed and squarefree? The two largest prime factors give an upper bound and determine which steps could reach it. The exact maxima from 30 and 42 are six and seven. [Results and a conditional converse](a113459/SquarefreeStarts.md) · [Lean proof of the unconditional bounds and examples](a113459/Strip.lean)
+
 ## Tree symmetry · OEIS A080070
 
 An iteration alternates two kinds of tree reflection and adds one vertex per step. Whenever the last root is childless, can we predict when this happens again? Each extra branch along a specific path shortens the deadline by at least two steps. The return cannot fall exactly one step short of the longest possible wait. The original symmetry question remains open. [Return bound](a080070/ReturnCost.md) · [Lean proof](a080070/ReturnCost.lean)
