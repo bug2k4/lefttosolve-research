@@ -2,7 +2,7 @@
 
 ## Toroidal grids · OEIS A094087
 
-How many stations cover a wraparound grid if a station reaches its own cell and the four nearest neighbors? For side lengths $m,n$ at least 11 and both congruent to 1 modulo 5, every cover needs at least $(2mn+m+n)/10$ stations. For a square of side $5r+1$ this gives $5r^2+3r+1$ after rounding, leaving a gap of $r-2$ to the conjecture. [Proof and finite certificate](a094087/TwoDirections.md) · [Python replay](a094087/line_certificate.py)
+How many stations cover a wraparound grid if a station reaches its own cell and the four nearest neighbors? For side lengths $m,n$ at least 16 and both congruent to 1 modulo 5, the excess coverage of every cover satisfies $5|D|-mn\ge11(m+n)/20$. The argument uses six possible arrangements of a seven-row band. A weaker bound holds starting at side length 11. [Seven-row proof and verifiers](a094087/SevenRows.md) · [Initial two-direction bound](a094087/TwoDirections.md)
 
 ## Erdős 616
 
