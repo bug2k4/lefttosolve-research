@@ -1,5 +1,9 @@
 # Left to Solve research
 
+## Cumulative counting · OEIS A055180
+
+Each update appends every distinct number paired with its current count. If many small numbers are still missing after twice as many updates, this limits how quickly the set of numbers could have grown. The proof gives a finite-time estimate and an explicit asymptotic constant. Whether every positive integer appears remains open. [Growth bound and finite checks](a055180/DelayedCoverage.md)
+
 ## Toroidal grids · OEIS A094087
 
 How many stations cover a wraparound grid if a station reaches its own cell and the four nearest neighbors? For side lengths $m,n$ at least 16 and both congruent to 1 modulo 5, the excess coverage of every cover satisfies $5|D|-mn\ge11(m+n)/20$. The argument uses six possible arrangements of a seven-row band. A weaker bound holds starting at side length 11. [Seven-row proof and verifiers](a094087/SevenRows.md) · [Initial two-direction bound](a094087/TwoDirections.md)
