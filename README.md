@@ -2,6 +2,8 @@
 
 ## Unlabeled distances in trees · arXiv 1908.05879
 
+A second result covers trees of arbitrary degree. A test on the longest paths guarantees that a given resolving set can be replaced by one of size at most $n-D+1$, where $D$ is the diameter. [Proof using restricted sums](tree1908/OuterLevels.md) · [Polynomial construction](tree1908/outer_levels.py) · [Distinct representatives](tree1908/distinct_sums.py) · [Small-tree comparison](tree1908/check_outer.py)
+
 Can sensors locate a vertex when the distances arrive without sensor IDs? A recursive family of trees with maximum degree three needs at most as many sensors as leaves. It includes every tree of maximum degree at most three in which no two leaves have a common neighbor. [Proof and family](tree1908/LeafBound.md) · [Lean profile induction](tree1908/Profiles.lean) · [Constructor and distance checks](tree1908/leaf_bound.py) · [Independent count](tree1908/count_shapes.py)
 
 ## Signed matrix representations · MO 393807
