@@ -2,6 +2,8 @@
 
 ## Majority dynamics on the square torus · MO 270761
 
+[Read the illustrated proof for review (PDF, 9 pages)](mo270761/MajorityDynamics.pdf) · [Draft reduction PR](https://github.com/lefttosolve2/open-math-agents/pull/288724)
+
 How much can a distant boundary influence the final vote? A proposed proof gives both Gaussian limits and their standard deviation scales, and exponential fixation on the square lattice. It uses a permanent square formed by triggered flips and a search for frozen blocks in concentric regions. [Main result and proof of the finite criterion](mo270761/Proof.md) · [From the criterion to the limits](mo270761/TorusLimits.md) · [Lean probability estimate](mo270761/Queries.lean) · [Square invariant](mo270761/Lock.lean) · [Path count](mo270761/Paths.lean) · [Separate experiment](mo270761/Protocol.md)
 
 The [Lean reduction](mo270761/mo-270761.R2.lean) isolates two remaining formal tasks. A four-block argument controls the characteristic functions, and a fourth-moment estimate rules out unusually large contributions from the tails. [Written proofs of the two hypotheses](mo270761/FourBlocks.md)
