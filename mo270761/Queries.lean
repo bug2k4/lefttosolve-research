@@ -349,6 +349,74 @@ theorem stage_bound (hf : increase f) (A : Finset (Input ι)) (k : ℕ)
 
 #print axioms stage_bound
 
+/-- A deterministic exposure partitions the surviving inputs P by their
+known prefix. Each surviving prefix has a full independent suffix of
+fresh letters. A is the event of also passing the current stage.
+The algorithm and increasing target may depend on the prefix.
+Neither the algorithm nor its stopped transcript has to decide A. -/
+def ExposedStage {Ω : Type} (P A : Finset Ω) (M k : ℕ) : Prop :=
+  A ⊆ P ∧ ∃ (s r : ℕ) (e : (Fin s × Input (Fin r)) ≃ ↥P)
+      (alg : Fin s → Search (Fin r) M) (f : Fin s → Input (Fin r) → Bool),
+    (∀ j, increase (f j)) ∧ ∀ j x, (e (j,x)).val ∈ A →
+      k ≤ ((alg j).pivots (f j) x).card
+
+/-- Average the pivotal estimate over the possible pasts. -/
+theorem conditional_stage {Ω : Type} [DecidableEq Ω] {P A : Finset Ω} {k : ℕ}
+    (h : ExposedStage P A M k) (hk : 0 < k)
+    {δ : ℝ} (hd : 0 ≤ δ) (budget : 15 * (M : ℝ) ≤ (2 * k * δ)^2) :
+    (A.card : ℝ) ≤ δ * P.card := by
+  obtain ⟨sub, s, r, e, alg, g, hg, many⟩ := h
+  let E (j : Fin s) : Finset (Input (Fin r)) :=
+    Finset.univ.filter fun x => (e (j,x)).val ∈ A
+  have bound (j : Fin s) :
+      ((E j).card : ℝ) ≤ δ * Fintype.card (Input (Fin r)) := by
+    have hsq := (alg j).stage_bound (hg j) (E j) k
+      (fun x hx => many j x (Finset.mem_filter.mp hx).2)
+    have hmul := mul_le_mul_of_nonneg_right budget
+      (sq_nonneg (Fintype.card (Input (Fin r)) : ℝ))
+    have hu := hsq.trans hmul
+    rw [← mul_pow, mul_assoc (2 * (k : ℝ)) δ] at hu
+    exact le_of_mul_le_mul_left ((sq_le_sq₀ (by positivity) (by positivity)).mp hu)
+      (by positivity)
+  have sizeA : (A.card : ℝ) = ∑ j : Fin s, ((E j).card : ℝ) := by
+    let a (x : Ω) : ℝ := if x ∈ A then 1 else 0
+    have hp : (∑ x : ↥P, a x.val) = (A.card : ℝ) := by
+      change (∑ x ∈ P.attach, a x.val) = _
+      rw [Finset.sum_attach]
+      unfold a
+      rw [Finset.sum_boole, Finset.filter_mem_eq_inter, Finset.inter_eq_right.mpr sub]
+    rw [← hp, ← Equiv.sum_comp e (fun x => a x.val), Fintype.sum_prod_type]
+    apply Finset.sum_congr rfl
+    intro j _
+    unfold a E
+    rw [Finset.sum_boole]
+  have sizeP : P.card = s * Fintype.card (Input (Fin r)) := by
+    simpa only [Fintype.card_prod, Fintype.card_fin, Fintype.card_coe] using
+      (Fintype.card_congr e).symm
+  rw [sizeA, sizeP]
+  refine (Finset.sum_le_sum (s := Finset.univ) (fun j _ => bound j)).trans_eq ?_
+  rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin, Nat.cast_mul]
+  ring
+
+/-- Iterate over nested events in the original sample space. The
+number of exposed and fresh coordinates may change at every stage.
+There is no independence hypothesis relating the stage events. -/
+theorem iterate_stages {Ω : Type} [DecidableEq Ω] (P : ℕ → Finset Ω)
+    (B : ℕ) {k : ℕ} (hk : 0 < k) {δ : ℝ} (hd : 0 ≤ δ)
+    (budget : 15 * (M : ℝ) ≤ (2 * k * δ)^2)
+    (steps : ∀ j < B, ExposedStage (P j) (P (j+1)) M k) :
+    ((P B).card : ℝ) ≤ δ^B * (P 0).card := by
+  induction B with
+  | zero => simp
+  | succ n ih =>
+    have prev := ih (fun j hj => steps j (Nat.lt_succ_of_lt hj))
+    refine (conditional_stage (steps n n.lt_succ_self) hk hd budget).trans ?_
+    rw [pow_succ', mul_assoc]
+    exact mul_le_mul_of_nonneg_left prev hd
+
+#print axioms conditional_stage
+#print axioms iterate_stages
+
 end Search
 
 #print axioms Search.past_blind

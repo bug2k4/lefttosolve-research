@@ -65,7 +65,9 @@ $$
  4 k^2\Pr(A)^2\le15M
 $$
 
-for any event $A$ on which at least $k$ queried blocks are upward pivotal. The geometric application of this theorem to the stopped search below is on paper. Use the same Lean command as for `Lock.lean`, substituting `Queries.lean`.
+for any event $A$ on which at least $k$ queried blocks are upward pivotal. Use the same Lean command as for `Lock.lean`, substituting `Queries.lean`.
+
+The file also checks conditioning and iteration. In `Search.ExposedStage` the surviving inputs at a stage are put in bijection with pairs of a past label and an unrestricted string of fresh letters. For a fixed region revealed at the preceding stage, the labels are the possible assignments on that region for which all preceding events hold. Each label may have its own search and increasing target. `Search.conditional_stage` and `Search.iterate_stages` prove that the surviving fraction after $B$ stages is at most $\delta^B$ if $k>0$, $\delta\ge0$ and $15M\le(2k\delta)^2$ at each stage. The verification that the geometric search below realizes this finite model, including its query budget and pivotal count, is on paper.
 
 ## 4. Exploring a snapshot in concentric squares
 
