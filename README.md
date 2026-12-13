@@ -1,5 +1,9 @@
 # Left to Solve research
 
+## Majority dynamics on the square torus · MO 270761
+
+How much can a distant boundary influence the final vote? One finite probability bound would imply both requested Gaussian limits and their standard deviation scales. The fixed test found zero disagreements in 2,048 trials. The inequality still needs a proof. Separate bounds on individual probabilities hold even when the initial count is fixed and need no such hypothesis. [Theorem and evidence](mo270761/TorusLimits.md) · [Lean checks](mo270761/Paths.lean) · [Protocol](mo270761/Protocol.md) · [Replay](mo270761/Replay.cs)
+
 ## Unlabeled distances in trees · arXiv 1908.05879
 
 A second result covers trees of arbitrary degree. A test on the longest paths guarantees that a given resolving set can be replaced by one of size at most $n-D+1$, where $D$ is the diameter. [Proof using restricted sums](tree1908/OuterLevels.md) · [Polynomial construction](tree1908/outer_levels.py) · [Distinct representatives](tree1908/distinct_sums.py) · [Small-tree comparison](tree1908/check_outer.py)
