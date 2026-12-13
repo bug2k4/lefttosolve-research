@@ -1,5 +1,9 @@
 # Left to Solve research
 
+## Unlabeled distances in trees · arXiv 1908.05879
+
+Can sensors locate a vertex when the distances arrive without sensor IDs? A recursive family of trees with maximum degree three needs at most as many sensors as leaves. It includes every tree of maximum degree at most three in which no two leaves have a common neighbor. [Proof and family](tree1908/LeafBound.md) · [Lean profile induction](tree1908/Profiles.lean) · [Constructor and distance checks](tree1908/leaf_bound.py) · [Independent count](tree1908/count_shapes.py)
+
 ## Signed matrix representations · MO 393807
 
 How many row-sparse matrices with entries in $\{-1,0,1\}$ does it take to span all row indicators? Pooling several random walk lengths improves the leading lower-bound coefficient from 0.56725 to 0.57056 in front of $n\log_2 n$. Whether order $n\log n$ suffices remains open. [Argument and attribution](mo393807/LayerMixing.md) · [Lean comparison lemmas](mo393807/LayerMixing.lean) · [Integer certificate](mo393807/verify_entropy.py)
