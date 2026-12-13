@@ -59,6 +59,14 @@ $$
 
 Monotonicity makes the difference exactly the indicator in the definition of $K$ before multiplying by $Q_j$. Summing gives $p\mathbb E K=\mathbb E[fS]$. Cauchy–Schwarz proves (1). The argument is valid conditionally on any already revealed deterministic region of blocks.
 
+**Formal check for the fair case.** [Queries.lean](Queries.lean) proves this bound for a deterministic search on independent uniform 16-letter blocks. Each new address must depend only on previously read values, with no repeats. The proofs use the scaled score $16S$ and finite sums. In fact, since $\mathbb E S=0$, using $2f-1$ gives $2p\mathbb E K\le\sqrt{Mp(1-p)}$. The theorem `BlockSearch.Search.stage_bound` checks the resulting estimate
+
+$$
+ 4 k^2\Pr(A)^2\le15M
+$$
+
+for any event $A$ on which at least $k$ queried blocks are upward pivotal. The geometric application of this theorem to the stopped search below is on paper. Use the same Lean command as for `Lock.lean`, substituting `Queries.lean`.
+
 ## 4. Exploring a snapshot in concentric squares
 
 Condition on clocks through $T$. Except for a clock event of probability $o(1)$, **all** the colors at $T$ depend only on initial bits within distance $D=\lceil 300\log r\rceil$ of their sites and the fixed clocks and boundary. Indeed the probability of a time-ordered path of $D$ rings ending at any site by $T$ is bounded by

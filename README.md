@@ -2,7 +2,7 @@
 
 ## Majority dynamics on the square torus · MO 270761
 
-How much can a distant boundary influence the final vote? A proposed proof gives both Gaussian limits and their standard deviation scales, and exponential fixation on the square lattice. It uses a permanent square formed by triggered flips and a search for frozen blocks in concentric regions. [Main result and proof of the finite criterion](mo270761/Proof.md) · [From the criterion to the limits](mo270761/TorusLimits.md) · [Lean checks](mo270761/Paths.lean) · [Separate experiment](mo270761/Protocol.md)
+How much can a distant boundary influence the final vote? A proposed proof gives both Gaussian limits and their standard deviation scales, and exponential fixation on the square lattice. It uses a permanent square formed by triggered flips and a search for frozen blocks in concentric regions. [Main result and proof of the finite criterion](mo270761/Proof.md) · [From the criterion to the limits](mo270761/TorusLimits.md) · [Lean probability estimate](mo270761/Queries.lean) · [Square invariant](mo270761/Lock.lean) · [Path count](mo270761/Paths.lean) · [Separate experiment](mo270761/Protocol.md)
 
 ## Unlabeled distances in trees · arXiv 1908.05879
 
