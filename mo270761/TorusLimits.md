@@ -2,9 +2,9 @@
 
 [Original question by co.sine](https://mathoverflow.net/questions/270761/torus-graph-dynamics) · [Project statement](https://github.com/lefttosolve2/open-math-agents/blob/9f2fba6897737ce33ff61b6ed4e0c33b2d77a80e/statements/mo-270761.lean) · [Test protocol](Protocol.md)
 
-## Result and remaining question
+## Part I · The finite criterion
 
-**Conditional theorem.** A single inequality for a finite absorbing chain suffices for both normal limits in the question. It also implies a joint local central limit theorem, asymptotic standard deviations, and an exponential tail for the time of the last change at an infinite-lattice site. The inequality has strong experimental support. Its deterministic proof remains open here.
+**Theorem under (H).** A single inequality for a finite absorbing chain suffices for both normal limits in the question. It also implies a joint local central limit theorem, asymptotic standard deviations, and an exponential tail for the time of the last change at an infinite-lattice site. [Part II proves (H)](Proof.md) at all sufficiently large even scales. The fixed-width experiment at the end of this note is separate from the proof.
 
 Use iid fair initial bits and independent rate-one Poisson clocks. On a ring, replace the bit by the strict majority among its four axial neighbors, retaining it on ties. For even $r\ge 2$ take two copies of a $2r$ by $2r$ square with common initial bits and clocks, fixing all exterior bits forever at zero and one respectively. Write $q_r$ for the probability that their terminal states differ anywhere in the central $r$ by $r$ square. The **only extra hypothesis** is
 
